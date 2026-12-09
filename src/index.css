@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-slate-ink: #23334B;
+  --color-navy-deep: #273A54;
+  --color-ochre-gold: #DFAD58;
+  --color-sage-mist: #7D9D82;
+  --color-sage-hill: #7D947A;
+  --color-sky-wash: #EDF3F8;
+  --color-sand-wash: #F3CFA4;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    color: #23334B;
+    background-color: #EDF3F8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.btn-piece-primary {
+  background: linear-gradient(96deg, #273A54 0%, #536671 50%, #D9A44B 100%);
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(20, 32, 49, 0.45);
+  box-shadow: 0 8px 20px -5px rgba(39, 58, 84, 0.38);
+  transition: transform 150ms ease, filter 150ms ease, box-shadow 150ms ease;
+}
+
+.btn-piece-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -5px rgba(39, 58, 84, 0.46);
+}
+
+.btn-piece-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-piece-primary:disabled {
+  background: #DCE2E8;
+  color: #64748B;
+  text-shadow: none;
+  box-shadow: none;
+}
+
+.shutter-piece-btn {
+  background: linear-gradient(125deg, #273A54 0%, #586A74 48%, #DFAD58 100%);
+  box-shadow: 0 8px 22px -4px rgba(39, 58, 84, 0.42);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.shutter-piece-btn:hover {
+  filter: brightness(1.05);
+  transform: scale(1.03);
+}
+
+.piece-glass-card {
+  background-color: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(39, 58, 84, 0.08);
+}
+
+@keyframes gentle-breathe {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+
+.animate-gentle-breathe {
+  animation: gentle-breathe 6s ease-in-out infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
